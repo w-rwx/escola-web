@@ -58,6 +58,7 @@ export default function Alunos() {
     useEffect(() => {
         buscarAlunos()
     }, [buscarAlunos])
+    
 
     async function deletarAluno(aluno: any) {
         confirmDialog({
