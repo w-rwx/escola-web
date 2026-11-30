@@ -58,7 +58,7 @@ export default function CadastrarAluno() {
             setCarregando(false)
         }
     }
-
+        
     return (
         <div>
             <Toast ref={notificacao} />
