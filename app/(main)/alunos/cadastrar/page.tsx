@@ -58,29 +58,6 @@ export default function CadastrarAluno() {
             setCarregando(false)
         }
     }
-
-    async function salvarAluno(evento: FormEvent<HTMLFormElement>) {
-        evento.preventDefault()
-        setCarregando(true)
-        try {
-            const resposta = alunoService.criar({
-                matricula,
-                nome,
-                nascimento,
-                 email
-            })
-        } catch (erro) {
-            notificacao.current?.show({
-                summary: 'Erro ao cadastrar o aluno.',
-                severity: 'error',
-                detail: erro as string
-
-            })
-        } finally{
-            setCarregando(false)
-
-        }
-    }
         
     return (
         <div>
