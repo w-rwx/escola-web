@@ -58,6 +58,27 @@ export default function Alunos() {
     useEffect(() => {
         buscarAlunos()
     }, [buscarAlunos])
+    async function deletarAluno(aluno: any){
+        confirmDialogo({
+            herader: "Tem certeza que deseja apagar esse aluno",
+                message: `Ao exclur o aluno ${aluno.nome}, não será possível recuperar os dados.`,
+                icon:"pi pi-exclamation-triangle",
+                rejectLabel:"Cancelar",
+                acceptLabel:"Deletar",
+                rejecticon:"pi pi-times",
+                acceptIcon:"pi pi-check-circle",
+                accept: () =>{
+                    alunoService.deletar(aluno.id)
+                    .then(() => {
+ notificacao.current?.show({
+                summary: 'Aluno Deletado com sucesso!',
+                severity: 'success',
+                detail: 'O aluno foi deletado da base de dados.'
+            })
+                    })
+                }
+        })
+    }
 
     async function deletarAluno(aluno: any) {
         confirmDialog({
